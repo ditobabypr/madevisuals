@@ -245,9 +245,41 @@ function LayoutF({ items }) {
   )
 }
 
+// Seven photos in four columns — a whole photo either side framing two
+// split columns in the middle (top-heavy, then bottom-heavy), plus one
+// even pair, so it keeps LayoutE's changing rhythm with one fewer tile.
+// ROOT (row)
+// ├─ col/1.3 → leaf(0)                     [whole]
+// ├─ col/1.0 → leaf(1,1.6) / leaf(2,1)      [uneven, top-heavy]
+// ├─ col/0.9 → leaf(3,1) / leaf(4,1)        [even halves]
+// ├─ col/1.0 → leaf(5,1) / leaf(6,1.6)      [uneven, bottom-heavy]
+function LayoutG({ items }) {
+  const l = (i, flex) => <Leaf item={items[i]} flex={flex} />
+  return (
+    <>
+      <Branch direction="col" flex={1.3}>
+        {l(0, 1)}
+      </Branch>
+      <Branch direction="col" flex={1}>
+        {l(1, 1.6)}
+        {l(2, 1)}
+      </Branch>
+      <Branch direction="col" flex={0.9}>
+        {l(3, 1)}
+        {l(4, 1)}
+      </Branch>
+      <Branch direction="col" flex={1}>
+        {l(5, 1)}
+        {l(6, 1.6)}
+      </Branch>
+    </>
+  )
+}
+
 const LAYOUTS_15 = [LayoutF]
 const LAYOUTS_10 = [LayoutA, LayoutB, LayoutC]
 const LAYOUTS_8 = [LayoutE]
+const LAYOUTS_7 = [LayoutG]
 const LAYOUTS_5 = [LayoutD]
 
 export default function TetrisCollage({ items = [], variant = 0, ratio = '1 / 1' }) {
@@ -255,6 +287,7 @@ export default function TetrisCollage({ items = [], variant = 0, ratio = '1 / 1'
 
   const layouts =
     items.length <= 5 ? LAYOUTS_5
+    : items.length <= 7 ? LAYOUTS_7
     : items.length <= 8 ? LAYOUTS_8
     : items.length <= 10 ? LAYOUTS_10
     : LAYOUTS_15

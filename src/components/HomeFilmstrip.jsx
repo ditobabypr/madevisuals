@@ -45,9 +45,10 @@ const SABIKA_VIDEO_URL = '/videos/sabika.mp4'
 const SABIKA_POSTER_URL = '/projects/pacha-rooftop-poster.png'
 const SABIKA_START_AT = 8.3
 
-const CORONA_VIDEO_URL = '/videos/corona-extra.mp4'
-const CORONA_POSTER_URL = '/projects/sesion-privada-poster.png'
-const CORONA_START_AT = 15.8
+// No Hyrox preview clip yet — fill these in when it arrives.
+const HYROX_VIDEO_URL = ''
+const HYROX_POSTER_URL = ''
+const HYROX_START_AT = 0
 
 const BOSSABORA_VIDEO_URL = '/videos/bossa-bora.mp4'
 const BOSSABORA_POSTER_URL = '/projects/sunrise-session-poster.png'
@@ -78,7 +79,7 @@ const PROJECTS = [
   { title: 'Karting del Sol', video: KARTING_VIDEO_URL, poster: KARTING_POSTER_URL, startAt: KARTING_START_AT },
   { title: 'Dubs Burger', video: DUBS_VIDEO_URL, poster: DUBS_POSTER_URL, startAt: DUBS_START_AT },
   { title: 'Sabika', video: SABIKA_VIDEO_URL, poster: SABIKA_POSTER_URL, startAt: SABIKA_START_AT },
-  { title: 'Corona Extra', video: CORONA_VIDEO_URL, poster: CORONA_POSTER_URL, startAt: CORONA_START_AT },
+  { title: 'Hyrox', video: HYROX_VIDEO_URL, poster: HYROX_POSTER_URL, startAt: HYROX_START_AT },
   { title: 'Bossa Bora', video: BOSSABORA_VIDEO_URL, poster: BOSSABORA_POSTER_URL, startAt: BOSSABORA_START_AT },
   { title: 'Santa Rita', video: DARELL_VIDEO_URL, poster: DARELL_POSTER_URL, startAt: DARELL_START_AT },
   { title: 'Nvoga', video: ATRIA_VIDEO_URL, poster: ATRIA_POSTER_URL, startAt: ATRIA_START_AT },

@@ -48,6 +48,12 @@ const bodaPhotos = toImages(trackImages(import.meta.glob('/src/assets/boda/*.{jp
 // kept apart from src/assets/boda/ so the collage and the intro photo
 // never fight over the same pictures.
 const bodaCoverPhotos = toImages(trackImages(import.meta.glob('/src/assets/boda-cover/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' })))
+// Hyrox's 7-photo collage — drop the photos into src/assets/hyrox/
+// (01_, 02_... to control the order). Empty slots show a placeholder.
+const hyroxPhotos = trackImages(import.meta.glob('/src/assets/hyrox/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' }))
+// Separate folder just for Hyrox's "project image" (the photo beside the
+// text) — kept apart so it never ends up in the 7-photo collage.
+const hyroxCoverPhotos = toImages(trackImages(import.meta.glob('/src/assets/hyrox-cover/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' })))
 
 // Same titles, poster/logo art and format as Work and the Home filmstrip —
 // the banner at the top of each detail page reuses the exact same cover
@@ -183,13 +189,23 @@ const SEEDS = [
     sideImages: sabikaPhotos.slice(1),
   },
   {
-    title: 'Corona Extra',
+    title: 'Hyrox',
     format: 'horizontal',
-    poster: '/projects/sesion-privada-poster.png',
-    logo: '/logos/corona-extra.png',
-    noIntroImage: true,
-    videos: ['https://www.youtube.com/watch?v=1aDpuOJb6k4'],
-    text: 'Cobertura que combina fotografía y contenido audiovisual para recoger tanto los momentos principales del evento como aquellos detalles que construyen la experiencia alrededor de la marca en este evento junto al mar. Una narrativa visual natural y luminosa, pensada para mostrar el evento desde una perspectiva cercana y aspiracional.\n\nUn proyecto donde producto, espacio y ambiente se integran bajo una misma dirección visual, convirtiendo la experiencia en una pieza de comunicación de marca.',
+    // ↓ Sin portada todavía: el banner queda en negro. Pon aquí la imagen
+    // de portada cuando la tengas (p. ej. '/projects/hyrox-poster.png').
+    poster: '',
+    logo: '/logos/hyrox.png',
+    // Foto al lado del texto — sale de src/assets/hyrox-cover/
+    images: hyroxCoverPhotos,
+    videos: ['https://www.youtube.com/watch?v=XKeQBY8CAwY'],
+    reelsCarousel: [
+      'https://www.youtube.com/shorts/vmIvmeoddJg',
+      'https://www.youtube.com/shorts/1Ki5mD6NcV0',
+      'https://www.youtube.com/shorts/zTlFhr4dcLU',
+    ],
+    // 7 fotos — se rellenan solas desde src/assets/hyrox/
+    photoCollage: toCollage(hyroxPhotos, 7),
+    text: 'Más allá de la competición, cada instante cuenta una historia. Desde la intensidad de la acción hasta las emociones que suceden entre cada esfuerzo, HYROX Barcelona ofrece un escenario lleno de momentos que merecen ser capturados.\n\nA través de la fotografía y el vídeo, exploramos las diferentes perspectivas del evento, prestando atención a los detalles, los movimientos y las personas que dan forma a la experiencia. Una cobertura audiovisual que combina dinamismo y sensibilidad cinematográfica para construir un relato visual que va más allá de lo que ocurre en la pista.',
   },
   {
     title: 'Bossa Bora',

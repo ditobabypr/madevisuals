@@ -65,13 +65,18 @@ const SABIKA_POSTER_URL = '/projects/pacha-rooftop-poster.png'
 const SABIKA_START_AT = 8.3
 const SABIKA_LOGO_PADDING = '18% 36%'
 
-const CORONA_VIDEO_URL = '/videos/corona-extra.mp4'
-const CORONA_LOGO_URL = '/logos/corona-extra.png'
-const CORONA_POSTER_URL = '/projects/sesion-privada-poster.png'
-const CORONA_START_AT = 15.8
-// This asset already has a lot of transparent margin baked in — light
-// padding here compensates so the mark still reads at a good size.
-const CORONA_LOGO_PADDING = '10% 7%'
+// No preview clip/poster yet — the tile shows just the logo on the dark
+// backing. Drop the clip in public/videos/ and fill these two in:
+//   HYROX_VIDEO_URL = '/videos/hyrox.mp4'
+//   HYROX_POSTER_URL = '/projects/hyrox-poster.png'
+const HYROX_VIDEO_URL = ''
+const HYROX_LOGO_URL = '/logos/hyrox.png'
+const HYROX_POSTER_URL = ''
+const HYROX_START_AT = 0
+// Logo is cropped tight to the mark (≈1.7:1). This tile is very panoramic
+// (it shares its row with Bossa Bora) and % padding is measured against
+// the WIDTH — keep the vertical part small or it eats the whole height.
+const HYROX_LOGO_PADDING = '12% 30%'
 
 const BOSSABORA_VIDEO_URL = '/videos/bossa-bora.mp4'
 const BOSSABORA_LOGO_URL = '/logos/bossa-bora.png'
@@ -228,16 +233,16 @@ const PROJECTS = [
   },
   {
     category: 'Events',
-    title: 'Corona Extra',
+    title: 'Hyrox',
     label: '[ EVENT ]',
     type: 'video',
     year: '2024',
     format: 'horizontal',
-    video: CORONA_VIDEO_URL,
-    logo: CORONA_LOGO_URL,
-    poster: CORONA_POSTER_URL,
-    startAt: CORONA_START_AT,
-    logoPadding: CORONA_LOGO_PADDING,
+    video: HYROX_VIDEO_URL,
+    logo: HYROX_LOGO_URL,
+    poster: HYROX_POSTER_URL,
+    startAt: HYROX_START_AT,
+    logoPadding: HYROX_LOGO_PADDING,
   },
   {
     category: 'Afterparties',

@@ -56,12 +56,14 @@ export default function ProjectDetail() {
       {/* Same cover art (poster + logo) shown on the Work tile — this is the
           "capture of the Work cover" band, stretched to fill. */}
       <div className="project-detail__banner">
-        <img
-          decoding="async"
-          {...responsiveImage(project.poster, BANNER_SIZES)}
-          alt=""
-          className="project-detail__banner-image"
-        />
+        {project.poster && (
+          <img
+            decoding="async"
+            {...responsiveImage(project.poster, BANNER_SIZES)}
+            alt=""
+            className="project-detail__banner-image"
+          />
+        )}
       </div>
 
       <div className="container project-detail__body">

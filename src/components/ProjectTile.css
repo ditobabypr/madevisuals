@@ -73,6 +73,17 @@
   filter: blur(0px);
 }
 
+/* Logo-only tiles (no preview clip yet) never get data-preview, so the
+   same dissolve runs on plain hover/focus instead. */
+@media (hover: hover) {
+  .project-tile--logo-only:hover .project-tile__logo {
+    opacity: 0;
+    filter: blur(16px);
+    transition: opacity 3s var(--ease), filter 3s var(--ease);
+  }
+}
+
+.project-tile--logo-only:focus-visible .project-tile__logo,
 .project-tile[data-preview] .project-tile__logo {
   opacity: 0;
   filter: blur(16px);

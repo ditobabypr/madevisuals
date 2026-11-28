@@ -19,7 +19,10 @@ export default function ProjectTile({
   sizes = '100vw',
   eager = false,
 }) {
-  const hasMedia = Boolean(video)
+  const hasVideo = Boolean(video)
+  // A logo alone (no clip yet) still gets the real cover look — logo on
+  // the dark backing — instead of the generic placeholder.
+  const hasMedia = hasVideo || Boolean(logo)
   // Real footage stays unloaded until previewed (hover, keyboard focus, or
   // press & hold on touch) — see useVideoPreview. startAt skips any dead
   // lead-in so the first visible frame is an appealing one. The poster is
@@ -34,13 +37,15 @@ export default function ProjectTile({
     <TransitionLink
       ref={hostRef}
       to={to}
-      className="project-tile"
+      className={`project-tile${hasVideo ? '' : ' project-tile--logo-only'}`}
       aria-label={title}
-      {...(hasMedia ? handlers : null)}
+      {...(hasVideo ? handlers : null)}
     >
       {hasMedia ? (
         <div className="project-tile__media project-tile__media--video">
-          <video ref={videoRef} className="project-tile__video" muted loop playsInline preload="none" aria-hidden="true" />
+          {hasVideo && (
+            <video ref={videoRef} className="project-tile__video" muted loop playsInline preload="none" aria-hidden="true" />
+          )}
           {poster && (
             <img
               loading={loading}
