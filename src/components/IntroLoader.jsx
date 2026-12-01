@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import LogoMark from './LogoMark'
 import EyeClip, { EYE_CLIP_SRC, EYE_END, EYE_START } from '../transitions/EyeClip'
+import { INTRO_DONE_EVENT } from '../hooks/useAutoplay'
 import './IntroLoader.css'
 
 // Plays the eye animation — it draws itself in, blinks once, and the intro
@@ -39,6 +40,9 @@ export default function IntroLoader({ onDone }) {
       cancelAnimationFrame(frame)
       document.body.style.overflow = prevOverflow
       setExiting(true)
+      // Nudge the hero video: some phones hold back a clip that started
+      // loading behind the full-screen intro.
+      window.dispatchEvent(new Event(INTRO_DONE_EVENT))
       timers.push(setTimeout(() => onDoneRef.current(), EXIT_MS))
     }
 
