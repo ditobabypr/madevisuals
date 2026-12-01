@@ -200,9 +200,17 @@ function useCenteredItem(trackRef, enabled) {
 // Real footage stays unloaded until someone asks for it — mouse hover or
 // keyboard focus on desktop, resting in the centre slot on phones (see
 // useVideoPreview). A plain tap still opens the project.
+// The strip's thumbs are tiny (≈120–270px wide), so they play small copies
+// of the Work clips — pre-cropped to the thumb's 16:9, 480x270, a fraction
+// of the size — from public/videos/thumbs/ (same file name). Re-export one
+// there whenever its Work clip changes.
+function thumbClip(video) {
+  return video ? video.replace('/videos/', '/videos/thumbs/') : video
+}
+
 function FilmstripItem({ project, active, autoplay, centerMode, onActiveChange }) {
   const { hostRef, videoRef, handlers } = useVideoPreview({
-    src: project.video,
+    src: thumbClip(project.video),
     startAt: project.startAt || 0,
     // In centre mode the strip's position alone decides what's active.
     onActiveChange: centerMode ? undefined : onActiveChange,
