@@ -65,13 +65,10 @@ const SABIKA_POSTER_URL = '/projects/pacha-rooftop-poster.png'
 const SABIKA_START_AT = 8.3
 const SABIKA_LOGO_PADDING = '18% 36%'
 
-// No preview clip/poster yet — the tile shows just the logo on the dark
-// backing. Drop the clip in public/videos/ and fill these two in:
-//   HYROX_VIDEO_URL = '/videos/hyrox.mp4'
-//   HYROX_POSTER_URL = '/projects/hyrox-poster.png'
-const HYROX_VIDEO_URL = ''
+const HYROX_VIDEO_URL = '/videos/hyrox.mp4'
 const HYROX_LOGO_URL = '/logos/hyrox.png'
-const HYROX_POSTER_URL = ''
+// First frame of the clip (hand on the track) — matches START_AT.
+const HYROX_POSTER_URL = '/projects/hyrox-poster.png'
 const HYROX_START_AT = 0
 // Logo is cropped tight to the mark (≈1.7:1). This tile is very panoramic
 // (it shares its row with Bossa Bora) and % padding is measured against

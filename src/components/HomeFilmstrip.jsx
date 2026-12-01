@@ -45,9 +45,8 @@ const SABIKA_VIDEO_URL = '/videos/sabika.mp4'
 const SABIKA_POSTER_URL = '/projects/pacha-rooftop-poster.png'
 const SABIKA_START_AT = 8.3
 
-// No Hyrox preview clip yet — fill these in when it arrives.
-const HYROX_VIDEO_URL = ''
-const HYROX_POSTER_URL = ''
+const HYROX_VIDEO_URL = '/videos/hyrox.mp4'
+const HYROX_POSTER_URL = '/projects/hyrox-poster.png'
 const HYROX_START_AT = 0
 
 const BOSSABORA_VIDEO_URL = '/videos/bossa-bora.mp4'

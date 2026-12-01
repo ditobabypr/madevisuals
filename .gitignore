@@ -11,3 +11,6 @@ dist-ssr
 src/images/
 public/highlights.mp4
 public/projects/*.mp4
+
+# Original (uncompressed) videos kept locally as a backup — never deployed.
+_video-backup/

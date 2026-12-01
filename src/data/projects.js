@@ -191,9 +191,7 @@ const SEEDS = [
   {
     title: 'Hyrox',
     format: 'horizontal',
-    // ↓ Sin portada todavía: el banner queda en negro. Pon aquí la imagen
-    // de portada cuando la tengas (p. ej. '/projects/hyrox-poster.png').
-    poster: '',
+    poster: '/projects/hyrox-poster.png',
     logo: '/logos/hyrox.png',
     // Foto al lado del texto — sale de src/assets/hyrox-cover/
     images: hyroxCoverPhotos,
