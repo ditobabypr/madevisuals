@@ -325,3 +325,15 @@ ul, ol {
   opacity: 1;
   transform: none;
 }
+
+/* ---------- screen readers only ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

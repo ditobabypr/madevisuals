@@ -13,7 +13,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: clamp(2.5rem, 6vw, 5rem);
-  align-items: start;
+  align-items: center;
 }
 
 .about-hero__media {
@@ -82,12 +82,7 @@
   }
 }
 
-.about-hero__title {
-  margin-top: 0.6rem;
-}
-
 .about-hero__intro {
-  margin-top: 1.8rem;
   max-width: 52ch;
   text-align: justify;
   text-justify: inter-word;

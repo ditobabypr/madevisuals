@@ -4,6 +4,7 @@ import PageTransitionOverlay from './PageTransitionOverlay'
 import { EYE_END, EYE_HOLD_END, EYE_HOLD_START, EYE_START } from './EyeClip'
 import { prefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { prefetchPath } from '../routes'
+import { primeAboutFilm } from '../utils/aboutFilm'
 
 // Single place that owns the "cover -> navigate -> reveal" choreography used
 // for every in-app navigation. The eye draws itself in, blinks once, and
@@ -39,6 +40,8 @@ export function TransitionProvider({ children }) {
     (path) => {
       if (!path || path === location.pathname) return
       if (phase !== 'idle') return
+      // Has to happen inside the click — see aboutFilm.js.
+      if (path === '/sobre-mi') primeAboutFilm()
       if (prefersReducedMotion()) {
         navigate(path)
         return

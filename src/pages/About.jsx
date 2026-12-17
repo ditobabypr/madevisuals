@@ -1,3 +1,4 @@
+import AboutFilm from '../components/AboutFilm'
 import Reveal from '../components/Reveal'
 import Placeholder from '../components/Placeholder'
 import TransitionLink from '../transitions/TransitionLink'
@@ -54,7 +55,10 @@ const ArrowIcon = () => (
 export default function About() {
   return (
     <div className="page about">
-      {/* ---------- hero ---------- */}
+      {/* ---------- film, closes into the page title ---------- */}
+      <AboutFilm />
+
+      {/* ---------- intro ---------- */}
       <section className="about-hero">
         <div className="container about-hero__grid">
           <Reveal className="about-hero__media">
@@ -69,11 +73,6 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={100} className="about-hero__content">
-            <h1 className="page-title about-hero__title">
-              Behind
-              <br />
-              the eye
-            </h1>
             <p className="about-hero__intro">
               Un enfoque creativo basado en el trabajo, el criterio y la atención al detalle. Luis, dentro de Made, desarrolla proyectos audiovisuales de principio a fin, combinando planificación, producción y edición para conseguir un resultado sólido, cuidado y fiel a la identidad de cada propuesta. Porque detrás de cada proyecto hay una persona que confía en el trabajo, y esa confianza merece estar a la altura del resultado.
             </p>
