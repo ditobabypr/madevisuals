@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import HomeFilmstrip from '../components/HomeFilmstrip'
 import useAutoplay from '../hooks/useAutoplay'
-import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion'
 import './Home.css'
 
 // Drop-in folder: save the file as public/videos/hero-header.mp4 and it
@@ -24,12 +23,14 @@ function pickHeroVideo() {
 const HERO_POSTER_URL = '/videos/hero-poster.jpg'
 
 export default function Home() {
-  const reducedMotion = usePrefersReducedMotion()
   const videoRef = useRef(null)
   // Picked once on load — rotating the phone afterwards keeps the same file
   // rather than restarting the download.
   const [heroVideo] = useState(pickHeroVideo)
-  useAutoplay(videoRef, !reducedMotion)
+  // Plays even with "reduce motion" on: it's a muted background loop and the
+  // core of the page. The intro, page transitions and scroll effects are
+  // what stay off for those visitors.
+  useAutoplay(videoRef)
 
   return (
     <div className="home">
@@ -41,8 +42,8 @@ export default function Home() {
               className="hero__video"
               src={heroVideo}
               poster={HERO_POSTER_URL}
-              autoPlay={!reducedMotion}
-              preload={reducedMotion ? 'none' : 'auto'}
+              autoPlay
+              preload="auto"
               muted
               loop
               playsInline

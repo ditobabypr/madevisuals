@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 
-const RETRY_EVENTS = ['pointerdown', 'touchstart', 'keydown', 'scroll']
+// Only some of these count as a user activation (click, touchend, keydown…);
+// scroll and touchstart don't, so a play() from them can still be refused.
+const RETRY_EVENTS = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown', 'scroll']
 // Every point at which the clip may have just become playable.
 const READY_EVENTS = ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough']
 // Fired by IntroLoader once the intro hands the page over.
@@ -18,8 +20,10 @@ const STALL_RELOAD_MS = 4000
 // autoPlay attribute alone isn't enough: React sets `muted` only as a
 // property (Safari wants the attribute before it allows autoplay), the
 // first play() can be rejected while nothing is buffered yet, and iOS Low
-// Power Mode blocks autoplay outright — in that case it retries on the
-// visitor's first touch/scroll, which counts as a user gesture.
+// Power Mode (and Safari's per-site autoplay setting) blocks autoplay
+// outright — in that case it retries on every tap/click/key/scroll until
+// the clip is actually playing, since the first of those may not count as
+// a user gesture.
 //
 // It also pauses the clip while it's scrolled out of view (e.g. Work's
 // blurred header once you're down in the grid) — decoding and filtering
@@ -40,15 +44,21 @@ export default function useAutoplay(ref, enabled = true) {
         video.play().catch(() => {})
       }
     }
-    const onGesture = () => {
-      tryPlay()
+    // Gesture retries stay armed until playback really starts — dropping
+    // them after the first event left a blocked clip frozen if that event
+    // was a scroll, which the browser doesn't accept as permission.
+    const onGesture = () => tryPlay()
+    const stopGestureRetry = () =>
       RETRY_EVENTS.forEach((type) => window.removeEventListener(type, onGesture))
-    }
+    // 'playing' can still arrive after the browser has paused the clip
+    // again (a refused autoplay), so check it's really running.
+    const onPlaying = () => !video.paused && stopGestureRetry()
     const onVisibility = () => document.visibilityState === 'visible' && tryPlay()
 
     tryPlay()
     READY_EVENTS.forEach((type) => video.addEventListener(type, tryPlay))
     RETRY_EVENTS.forEach((type) => window.addEventListener(type, onGesture, { passive: true }))
+    video.addEventListener('playing', onPlaying)
     window.addEventListener(INTRO_DONE_EVENT, tryPlay)
     window.addEventListener('pageshow', tryPlay)
     document.addEventListener('visibilitychange', onVisibility)
@@ -81,7 +91,8 @@ export default function useAutoplay(ref, enabled = true) {
     return () => {
       clearInterval(watchdog)
       READY_EVENTS.forEach((type) => video.removeEventListener(type, tryPlay))
-      RETRY_EVENTS.forEach((type) => window.removeEventListener(type, onGesture))
+      video.removeEventListener('playing', onPlaying)
+      stopGestureRetry()
       window.removeEventListener(INTRO_DONE_EVENT, tryPlay)
       window.removeEventListener('pageshow', tryPlay)
       document.removeEventListener('visibilitychange', onVisibility)

@@ -1,7 +1,6 @@
 import { useRef } from 'react'
 import Reveal from '../components/Reveal'
 import ProjectTile from '../components/ProjectTile'
-import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion'
 import useAutoplay from '../hooks/useAutoplay'
 import { slugify } from '../utils/slugify'
 import './Projects.css'
@@ -313,9 +312,9 @@ function chunkPairs(items) {
 }
 
 export default function Projects() {
-  const reducedMotion = usePrefersReducedMotion()
   const headerVideoRef = useRef(null)
-  useAutoplay(headerVideoRef, !reducedMotion)
+  // Plays with "reduce motion" on too, like the home video (muted, decorative).
+  useAutoplay(headerVideoRef)
 
   return (
     <div className="page projects">
@@ -325,8 +324,8 @@ export default function Projects() {
           className="projects__header-media"
           src={HEADER_VIDEO_URL}
           poster={HEADER_POSTER_URL}
-          autoPlay={!reducedMotion}
-          preload={reducedMotion ? 'none' : 'auto'}
+          autoPlay
+          preload="auto"
           muted
           loop
           playsInline

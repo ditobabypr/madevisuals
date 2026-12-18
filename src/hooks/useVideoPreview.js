@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { isKeyboardFocus, prefersReducedMotion } from './usePrefersReducedMotion'
+import { isKeyboardFocus } from './usePrefersReducedMotion'
 
 // Shared hover/focus/touch preview for the muted clips on Work tiles and the
 // Home filmstrip. Nothing is fetched until someone actually asks for a clip:
@@ -96,11 +96,13 @@ export default function useVideoPreview({ src, startAt = 0, onActiveChange, auto
   const start = useCallback(() => {
     if (active && active.reasons !== reasons.current) active.stop()
     active = { reasons: reasons.current, stop }
-    // Highlight states (e.g. the filmstrip's title) still follow the
-    // pointer for reduced-motion visitors — only the clip is skipped.
     onActiveChangeRef.current?.(true)
+    // Plays for reduced-motion visitors too: it's muted, only runs while
+    // they hover/focus/hold the tile, and showing the work is the point of
+    // a video portfolio. (The OS setting is often on without people knowing,
+    // e.g. on Macs, which left the site looking broken.)
     const v = videoRef.current
-    if (!v || !srcWithStart || prefersReducedMotion()) return
+    if (!v || !srcWithStart) return
     setState('loading')
 
     // iOS only lets a clip start outside a direct tap (the hold timer isn't
